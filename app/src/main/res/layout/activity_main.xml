@@ -1,36 +1,138 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:layout_height="match_parent">
 
-    <TextView android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Grade Checker by Hiew Zhi Lin"
-        android:textSize="24sp" />
-
-    <EditText android:id="@+id/etMark"
+    <LinearLayout
+        android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Mark (0 to 100)"
-        android:inputType="number" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <Button android:id="@+id/btnCheck"
-        style="@style/GradeButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Check" />
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Grade Checker by Hiew Zhi Lin"
+            android:textSize="24sp" />
 
-    <Button android:id="@+id/btnClear"
-        style="@style/GradeButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Clear" />
+        <TextView android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="History"
+            android:textStyle="bold" />
+        <LinearLayout android:id="@+id/historyBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
 
-    <TextView android:id="@+id/tvGrade"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="20sp" />
 
-</LinearLayout>
+        <!-- ImageView -->
+        <ImageView
+            android:id="@+id/imgHeader"
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/my_header"
+            android:scaleType="centerCrop"
+            android:contentDescription="Header picture" />
+
+        <!-- Mark Input -->
+        <EditText
+            android:id="@+id/etMark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Mark (0 to 100)"
+            android:inputType="number" />
+
+        <!-- Check and Clear Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnCheck"
+                style="@style/GradeButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Check" />
+
+            <Button
+                android:id="@+id/btnClear"
+                style="@style/GradeButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Clear" />
+
+        </LinearLayout>
+
+        <!-- Grade Result -->
+        <TextView
+            android:id="@+id/tvGrade"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="20sp" />
+
+        <!-- Grade Scale Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Grade scale"
+            android:textStyle="bold"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="History"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/historyBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <!-- Grade Scale Table -->
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="*">
+
+            <TableRow>
+                <TextView android:text="A" />
+                <TextView android:text="80 to 100" />
+            </TableRow>
+
+            <TableRow>
+                <TextView android:text="B" />
+                <TextView android:text="65 to 79" />
+            </TableRow>
+
+            <TableRow>
+                <TextView android:text="C" />
+                <TextView android:text="50 to 64" />
+            </TableRow>
+
+            <TableRow>
+                <TextView android:text="D" />
+                <TextView android:text="40 to 49" />
+            </TableRow>
+
+            <TableRow>
+                <TextView android:text="F" />
+                <TextView android:text="0 to 39" />
+            </TableRow>
+
+        </TableLayout>
+
+    </LinearLayout>
+
+</ScrollView>
